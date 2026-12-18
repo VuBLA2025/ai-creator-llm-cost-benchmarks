@@ -4,15 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Mobile Copy Helper — 2 Bài Dev.to / Hashnode</title>
+  <title>Mobile Copy Helper — Traffic Nóng &amp; Dev.to / HF / Reddit</title>
   <style>
-    :root { --bg:#0b1120; --card:#111a2e; --border:#253659; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --btn:#2563eb; --ok:#10b981; }
+    :root { --bg:#0b1120; --card:#111a2e; --border:#253659; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --btn:#2563eb; --hot:#ea580c; --ok:#10b981; }
     * { box-sizing:border-box; }
     body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; padding:18px 14px 48px; }
     .wrap { max-width:740px; margin:0 auto; }
     h1 { font-size:21px; margin:0 0 8px; color:#fff; }
     p { color:var(--muted); font-size:14px; margin:0 0 16px; }
     .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:18px; }
+    .card.hot { border-color:#ea580c; }
     .card h2 { font-size:16.5px; margin:0 0 8px; color:#fff; }
     .row { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:10px; }
     button, a.btn {
@@ -20,6 +21,7 @@
       border:1px solid var(--border); background:var(--btn); color:#fff; font-weight:600; font-size:14px;
       cursor:pointer; text-decoration:none;
     }
+    button.hot, a.btn-hot { background:var(--hot); border-color:#fb923c; }
     a.btn-sec { background:#1e293b; }
     textarea {
       width:100%; height:140px; background:#09101f; color:#cbd5e1; border:1px solid var(--border);
@@ -30,13 +32,66 @@
 </head>
 <body>
   <div class="wrap">
-    <h1>Copy 1 chạm trên điện thoại (Dev.to / Hashnode)</h1>
-    <p>Cả 2 bài này đã sống sẵn dạng HTML chuẩn SEO trên <code>vubla2025.github.io</code>. Nếu anh muốn nhân thêm backlink trên Dev.to / Hashnode ngay bằng điện thoại, bấm nút Copy rồi dán vào trình soạn thảo.</p>
+    <h1>🔥 Đánh Traffic Nóng &amp; Copy 1 Chạm (HF / Reddit / X / Dev.to)</h1>
+    <p>Bấm Copy -> mở thẳng tab cộng đồng bằng tài khoản đã đăng nhập trên máy/điện thoại để kéo traffic dev Mỹ/Âu về <code>aipick.tech</code> (ăn ref RunPod, Novita, Vast.ai, Vultr, DigitalOcean).</p>
+
+    <div class="card hot">
+      <h2>🔥 Strike 1: Đăng thảo luận HuggingFace cho Qwen/Qwen4-35B-A3B (35M+ downloads)</h2>
+      <div class="row">
+        <button type="button" class="hot" onclick="copyText('taHf', 'stHf')">Copy bài HuggingFace</button>
+        <a class="btn btn-sec" href="https://huggingface.co/Qwen/Qwen4-35B-A3B/discussions" target="_blank" rel="noopener">Mở HF Qwen4 Discussions</a>
+        <a class="btn btn-sec" href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/discussions" target="_blank" rel="noopener">Mở unsloth GGUF Discussions</a>
+      </div>
+      <div id="stHf" class="status"></div>
+      <textarea id="taHf" readonly>Exact GQA KV-Cache & VRAM Math for Qwen4-35B-A3B (40L, 2 KV heads x 256d, 3B active MoE)
+
+Sharing exact memory numbers for anyone sizing local GPUs vs 48GB cloud pods:
+- KV cache at Q8_0 (Flash Attention): 40,960 bytes/tok -> only ~1.31 GB at 32K ctx (~5.24 GB at 128K ctx).
+- Full Q4_K_M @ 32K ctx (Q8 KV): ~37.1 GB total VRAM -> overflows a single 24GB RTX 4090 / 32GB RTX 5090 unless using aggressive IQ2/IQ3 quants, fits cleanly on 2x RTX 4090 48GB, Mac Mini M4 Pro 48GB, or a $0.39/hr A40 48GB cloud pod.
+
+llama-server command:
+`llama-server -hf unsloth/Qwen4-35B-A3B-GGUF:Q4_K_M -c 32768 -fa -ctk q8_0 -ctv q8_0 -ngl 99`
+
+Interactive 25-GPU & Apple Silicon matrix (adjust quant, context & KV cache live):
+https://aipick.tech/vram/qwen4-35b-a3b-on-dual-rtx-4090-48gb</textarea>
+    </div>
+
+    <div class="card hot">
+      <h2>🔥 Strike 2: Đăng Reddit r/LocalLLaMA &amp; X (Twitter) 1 chạm</h2>
+      <div class="row">
+        <button type="button" class="hot" onclick="copyText('taReddit', 'stReddit')">Copy bài Reddit</button>
+        <a class="btn btn-sec" href="https://www.reddit.com/r/LocalLLaMA/submit?selftext=true&title=Exact%20KV-Cache%20VRAM%20math%20for%20Qwen4-35B-A3B%20%26%20DeepSeek%20V4.1%20Flash%201214%20(24GB%20vs%2048GB%20vs%20Apple%20Silicon)" target="_blank" rel="noopener">Mở r/LocalLLaMA Submit</a>
+        <a class="btn btn-hot" href="https://x.com/intent/tweet?text=Qwen4-35B-A3B%20(3B%20active%20MoE)%20VRAM%20math%20%40%2032K%20ctx%20(Q4_K_M%20%2B%20Q8%20KV)%3A%0A%E2%80%A2%20KV%20cache%3A%20only%201.31%20GB%20(40L%2C%202%20KV%20heads%20x%20256d)%0A%E2%80%A2%20Total%3A%2037.1%20GB%20-%3E%20fits%202x4090%2048GB%20%2F%20M4%20Pro%2048GB%20%2F%20%240.39%2Fhr%20A40%2048GB%0A%0AFull%2025-GPU%20%26%20Mac%20matrix%3A%20https%3A%2F%2Faipick.tech%2Fvram%2Fqwen4-35b-a3b-on-dual-rtx-4090-48gb" target="_blank" rel="noopener">Bấm Đăng X (Pre-filled)</a>
+      </div>
+      <div id="stReddit" class="status"></div>
+      <textarea id="taReddit" readonly>Ran the real `config.json` KV-cache & weight numbers for **Qwen4-35B-A3B** and **DeepSeek V4.1 Flash 1214** (both 1M context, ultra-compact KV heads):
+
+| Model | Params / Active MoE | Q8_0 KV @ 32K | Q4_K_M Total @ 32K | Fits Cleanly On |
+|---|---|---:|---:|---|
+| **Qwen4-35B-A3B** | 56.82B / 3B active | 1.31 GB | 37.13 GB | 2x RTX 4090 48GB / M4 Pro 48GB / Cloud A40 48GB ($0.39/hr) |
+| **DeepSeek V4.1 Flash 1214** | 763.21B / 17.36B active | 1.31 GB | 466.28 GB | Mac Studio M3 Ultra 512GB / 8x H100 640GB |
+
+Both have interactive 25-GPU & Apple Silicon sliders (quant, ctx, FP16/Q8/Q4 KV) live here:
+- Qwen4-35B-A3B matrix: https://aipick.tech/vram/qwen4-35b-a3b-on-dual-rtx-4090-48gb
+- DeepSeek V4.1 Flash matrix: https://aipick.tech/vram/deepseek-v4.1-flash-1214-on-mac-studio-m3-ultra-192gb
+- Terminal CLI: `npx can-i-run-llm unsloth/Qwen4-35B-A3B-GGUF --ctx 32k --kv Q8_0`</textarea>
+    </div>
+
+    <div class="card hot">
+      <h2>🔥 Bài 3 (MỚI): Qwen4-35B-A3B &amp; DeepSeek V4.1 Flash VRAM Benchmarks (Dev.to / Hashnode)</h2>
+      <div class="row">
+        <button type="button" class="hot" onclick="copyText('ta3', 'st3')">Copy Markdown Bài 3</button>
+        <a class="btn btn-sec" href="./qwen4-35b-a3b-deepseek-v4-1-vram-benchmarks/" target="_blank">Xem bản Live HTML</a>
+        <a class="btn btn-sec" href="https://dev.to/new" target="_blank" rel="noopener">Mở Dev.to /new</a>
+      </div>
+      <div id="st3" class="status"></div>
+      <textarea id="ta3" readonly>Đang tải...</textarea>
+    </div>
 
     <div class="card">
       <h2>Bài 1: Faceless YouTube &amp; AI SEO Workflows Cost (8+ link tools.bla.io.vn + wp.bla.io.vn)</h2>
       <div class="row">
-        <button type="button" onclick="copyMd('./articles/01-devto-faceless-youtube-ai-cost-benchmarks-2026.md', 'ta1', 'st1')">Copy Markdown Bài 1</button>
+        <button type="button" onclick="copyText('ta1', 'st1')">Copy Markdown Bài 1</button>
         <a class="btn btn-sec" href="./faceless-youtube-ai-cost-benchmarks-2026/" target="_blank">Xem bản Live HTML</a>
         <a class="btn btn-sec" href="https://dev.to/new" target="_blank" rel="noopener">Mở Dev.to /new</a>
       </div>
@@ -47,7 +102,7 @@
     <div class="card">
       <h2>Bài 2: GQA vs DeepSeek MLA LLM VRAM &amp; API Math (link aipick.tech/vram, /pick/*, /cost/*)</h2>
       <div class="row">
-        <button type="button" onclick="copyMd('./articles/02-devto-local-llm-vram-gqa-mla-vs-cloud-gpu-2026.md', 'ta2', 'st2')">Copy Markdown Bài 2</button>
+        <button type="button" onclick="copyText('ta2', 'st2')">Copy Markdown Bài 2</button>
         <a class="btn btn-sec" href="./local-llm-vram-gqa-mla-vs-cloud-gpu-2026/" target="_blank">Xem bản Live HTML</a>
         <a class="btn btn-sec" href="https://dev.to/new" target="_blank" rel="noopener">Mở Dev.to /new</a>
       </div>
@@ -58,13 +113,16 @@
 
   <script>
     async function loadInto(url, taId) {
-      const res = await fetch(url);
-      document.getElementById(taId).value = await res.text();
+      try {
+        const res = await fetch(url);
+        document.getElementById(taId).value = await res.text();
+      } catch (_) {}
     }
+    loadInto('./articles/03-devto-qwen4-35b-a3b-deepseek-v4-1-vram-benchmarks.md', 'ta3');
     loadInto('./articles/01-devto-faceless-youtube-ai-cost-benchmarks-2026.md', 'ta1');
     loadInto('./articles/02-devto-local-llm-vram-gqa-mla-vs-cloud-gpu-2026.md', 'ta2');
 
-    async function copyMd(url, taId, stId) {
+    async function copyText(taId, stId) {
       const ta = document.getElementById(taId);
       const st = document.getElementById(stId);
       try {
@@ -74,7 +132,7 @@
           ta.select();
           document.execCommand('copy');
         }
-        st.textContent = 'Đã copy toàn bộ Markdown! Chỉ việc dán vào Dev.to hoặc Hashnode.';
+        st.textContent = 'Đã copy xong! Mở tab bên cạnh và dán (Paste) ngay.';
       } catch (_) {
         ta.focus();
         ta.select();
