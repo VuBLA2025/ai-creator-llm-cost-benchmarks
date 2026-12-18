@@ -47,6 +47,7 @@ npx can-i-run-llm qwen3-32b --ctx 16k --kv FP16
 npx can-i-run-llm unsloth/Qwen3-14B-GGUF --ctx 32k --kv Q8_0
 ```
 
+- **NEW (Dec 2026) Qwen4-35B-A3B & DeepSeek V4.1 Flash VRAM Benchmarks:** [Live Benchmark Guide](https://vubla2025.github.io/ai-creator-llm-cost-benchmarks/qwen4-35b-a3b-deepseek-v4-1-vram-benchmarks/) · [Qwen4 35B-A3B 48GB Matrix](https://aipick.tech/vram/qwen4-35b-a3b-on-dual-rtx-4090-48gb) · [DeepSeek V4.1 Flash 763B Matrix](https://aipick.tech/vram/deepseek-v4.1-flash-1214-on-mac-studio-m3-ultra-192gb)
 - Interactive 840+ Model × GPU VRAM Matrix: [https://aipick.tech/vram](https://aipick.tech/vram)
 - RTX 4090 24GB Analysis ([Qwen3 32B](https://aipick.tech/vram/qwen3-32b-on-rtx-4090-24gb) · [Best 24GB Picks](https://aipick.tech/pick/best-llm-for-24gb-rtx-4090-3090))
 - DeepSeek-R1 671B MLA Memory Math: [https://aipick.tech/vram/deepseek-r1-671b-on-rtx-4090-24gb](https://aipick.tech/vram/deepseek-r1-671b-on-rtx-4090-24gb)
