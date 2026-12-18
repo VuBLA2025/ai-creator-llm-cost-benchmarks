@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can Your GPU Run Qwen4-35B-A3B or DeepSeek V4.1 Flash? Exact KV-Cache VRAM &amp; Cloud Math (2026)</title>
+  <meta name="description" content="Exact GQA/MoE KV-cache VRAM breakdown for Qwen4-35B-A3B (40L, 2 KV heads x 256d, 3B active) and DeepSeek V4.1 Flash 1214 (763B / 17.36B active) across 24GB/32GB/48GB GPUs &amp; Apple Silicon.">
+  <link rel="canonical" href="https://vubla2025.github.io/ai-creator-llm-cost-benchmarks/qwen4-35b-a3b-deepseek-v4-1-vram-benchmarks/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Qwen4-35B-A3B &amp; DeepSeek V4.1 Flash Exact VRAM &amp; Cloud GPU Benchmarks (2026)">
+  <meta property="og:description" content="Auto-parsed HuggingFace config.json weights + Q8_0 KV-cache memory math across 25 consumer GPUs, Macs, and cloud pods.">
+  <meta property="og:url" content="https://vubla2025.github.io/ai-creator-llm-cost-benchmarks/qwen4-35b-a3b-deepseek-v4-1-vram-benchmarks/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Can Your GPU Run Qwen4-35B-A3B or DeepSeek V4.1 Flash? Exact GQA/MoE KV-Cache VRAM & Cloud Math (2026)",
+    "datePublished": "2026-12-18",
+    "dateModified": "2026-12-18",
+    "author": { "@type": "Person", "name": "VuBLA2025", "url": "https://github.com/VuBLA2025" },
+    "mainEntityOfPage": "https://vubla2025.github.io/ai-creator-llm-cost-benchmarks/qwen4-35b-a3b-deepseek-v4-1-vram-benchmarks/"
+  }
+  </script>
+  <style>
+    :root { --bg:#0b1120; --card:#111a2e; --card-2:#16223b; --border:#253659; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --green:#34d399; --amber:#fbbf24; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.72; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .container { max-width:900px; margin:0 auto; padding:28px 20px 64px; }
+    .topbar { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; padding-bottom:16px; border-bottom:1px solid var(--border); margin-bottom:28px; font-size:14px; }
+    h1 { font-size:clamp(26px,4vw,38px); line-height:1.2; color:#fff; margin:0 0 14px; }
+    h2 { font-size:22px; color:#fff; margin:34px 0 12px; border-top:1px solid var(--border); padding-top:24px; }
+    h3 { font-size:18px; color:#fff; margin:20px 0 8px; }
+    table { width:100%; border-collapse:collapse; margin:16px 0; font-size:14px; }
+    th, td { border:1px solid var(--border); padding:10px 12px; text-align:left; }
+    th { background:var(--card-2); color:#fff; }
+    td { background:var(--card); }
+    pre { background:var(--card-2); border:1px solid var(--border); border-radius:10px; padding:14px 16px; overflow-x:auto; font-size:13.5px; color:#bae6fd; }
+    code { background:var(--card-2); padding:2px 6px; border-radius:5px; font-size:13.5px; color:#7dd3fc; }
+    pre code { background:none; padding:0; }
+    .callout { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; margin:20px 0; }
+    footer { margin-top:44px; padding-top:18px; border-top:1px solid var(--border); font-size:13.5px; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <article class="container">
+    <header class="topbar">
+      <a href="../">&larr; Interactive Benchmark Explorer</a>
+      <nav style="display:flex;flex-wrap:wrap;gap:14px;">
+        <a href="https://aipick.tech/">LLM API &amp; GPU Radar</a>
+        <a href="https://aipick.tech/vram">1,000+ VRAM Matrix</a>
+        <a href="https://tools.bla.io.vn/">Creator Tools Hub</a>
+      </nav>
+    </header>
+
+    <h1>Can Your GPU Run <code>Qwen4-35B-A3B</code> or <code>DeepSeek V4.1 Flash</code>? Exact KV-Cache VRAM &amp; Cloud Math (2026)</h1>
+    <p>Two sparse-MoE releases are dominating HuggingFace downloads right now: <strong>Qwen/Qwen4-35B-A3B</strong> (35M+ GGUF downloads across <code>unsloth</code> and community quants) and <strong>deepseek-ai/DeepSeek-V4.1-Flash-1214</strong> (<code>763.21B</code> total / <code>17.36B</code> active, 1M context). Below are the exact weights + GQA/MQA KV-cache memory numbers parsed live from HuggingFace <code>config.json</code> via <a href="https://aipick.tech/">aipick.tech</a>.</p>
+
+    <div class="callout">
+      <strong>Direct Live 25-Hardware Matrices on aipick.tech:</strong>
+      <ul style="margin:8px 0 0;padding-left:20px;">
+        <li><a href="https://aipick.tech/vram/qwen4-35b-a3b-on-dual-rtx-4090-48gb">Qwen4 35B-A3B on 2x RTX 4090 48GB (Full 25-GPU Matrix)</a></li>
+        <li><a href="https://aipick.tech/vram/qwen4-35b-a3b-gguf-on-dual-rtx-4090-48gb">unsloth/Qwen4-35B-A3B-GGUF VRAM &amp; tok/s Matrix</a></li>
+        <li><a href="https://aipick.tech/vram/qwen4-35b-a3b-on-rtx-4090-24gb">Can RTX 4090 24GB Run Qwen4 35B-A3B?</a></li>
+        <li><a href="https://aipick.tech/vram/deepseek-v4.1-flash-1214-on-mac-studio-m3-ultra-192gb">DeepSeek V4.1 Flash 1214 (763B) VRAM &amp; Cloud 8x H100 Matrix</a></li>
+      </ul>
+    </div>
+
+    <h2>1. Auto-Parsed Architecture &amp; KV-Cache Memory Table</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Model</th>
+          <th>Total / Active MoE</th>
+          <th>Layers &amp; KV Heads</th>
+          <th>Q8_0 KV @ 32K</th>
+          <th>Q8_0 KV @ 128K</th>
+          <th>Q4_K_M Total @ 32K</th>
+          <th>Cheapest Fitting Cloud GPU</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="https://aipick.tech/vram/qwen4-35b-a3b-on-dual-rtx-4090-48gb">Qwen4 35B-A3B</a></td>
+          <td>56.82B / 3B active</td>
+          <td>40L, 2 KV &times; 256d</td>
+          <td>1.31 GB</td>
+          <td>5.24 GB</td>
+          <td><strong>37.13 GB</strong></td>
+          <td>Cloud A40 48GB ($0.39/hr)</td>
+        </tr>
+        <tr>
+          <td><a href="https://aipick.tech/vram/qwen4-35b-a3b-gguf-on-dual-rtx-4090-48gb">Qwen4 35B-A3B GGUF</a></td>
+          <td>56.82B / 3B active</td>
+          <td>40L, 2 KV &times; 256d</td>
+          <td>1.31 GB</td>
+          <td>5.24 GB</td>
+          <td><strong>37.13 GB</strong></td>
+          <td>Cloud A40 48GB ($0.39/hr)</td>
+        </tr>
+        <tr>
+          <td><a href="https://aipick.tech/vram/deepseek-v4.1-flash-1214-on-mac-studio-m3-ultra-192gb">DeepSeek V4.1 Flash 1214</a></td>
+          <td>763.21B / 17.36B active</td>
+          <td>40L, 1 KV &times; 512d</td>
+          <td>1.31 GB</td>
+          <td>5.24 GB</td>
+          <td><strong>466.28 GB</strong></td>
+          <td>Cloud 8x H100 640GB ($15.90/hr)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>2. Hardware Recommendations (24GB vs 48GB vs Cloud Pods)</h2>
+    <h3>Qwen4-35B-A3B</h3>
+    <p>At <code>Q4_K_M</code> + <code>32K</code> context (<code>Q8_0</code> KV cache), the full multimodal checkpoint totals <strong>37.13 GB</strong>, which exceeds a single <strong>RTX 4090 24GB</strong> (23.3 GB usable) and spills to CPU offload unless you run aggressive <code>IQ2</code>/<code>IQ3</code> quants. Stepping up to <strong>2x RTX 4090 48GB</strong>, <strong>Mac Mini M4 Pro 48GB</strong>, or an on-demand <strong>Cloud A40 48GB ($0.39/hr)</strong> keeps all weights and KV cache cleanly on GPU.</p>
+
+    <h3>DeepSeek V4.1 Flash 1214</h3>
+    <p>With <code>763.21B</code> total weights and only <code>17.36B</code> active per token, Q4_K_M needs <strong>466.28 GB</strong> — fitting on a <strong>Mac Studio M3 Ultra 512GB</strong> or a dedicated <strong>8x H100 640GB</strong> node, or via pay-per-token serverless APIs tracked live on <a href="https://aipick.tech/#api-radar">aipick.tech API Pricing Radar</a>.</p>
+
+    <h2>3. Verify Your Hardware in Terminal</h2>
+    <pre><code># Inspect Qwen4-35B-A3B GGUF across 25 GPUs &amp; Apple Silicon Macs
+npx can-i-run-llm unsloth/Qwen4-35B-A3B-GGUF --ctx 32k --kv Q8_0
+
+# Run llama-server with Flash Attention &amp; Q8_0 KV cache
+llama-server -hf unsloth/Qwen4-35B-A3B-GGUF:Q4_K_M -c 32768 -fa -ctk q8_0 -ctv q8_0 -ngl 99</code></pre>
+
+    <div class="callout">
+      <strong>Related Stack Guides:</strong>
+      <ul style="margin:8px 0 0;padding-left:20px;">
+        <li><a href="https://aipick.tech/pick/best-llm-for-24gb-rtx-4090-3090">Best Local LLMs for 24GB VRAM (RTX 4090 / 3090 / RX 7900 XTX)</a></li>
+        <li><a href="https://aipick.tech/pick/apple-silicon-mac-llm-picker">Apple Silicon Local LLM Picker (M4 Pro / M4 Max / M3 Ultra)</a></li>
+        <li><a href="https://aipick.tech/pick/cheapest-llm-api-with-prompt-caching">Cheapest LLM APIs with Prompt Caching (Live Pricing Radar)</a></li>
+      </ul>
+    </div>
+
+    <footer>
+      Published on <a href="https://vubla2025.github.io/ai-creator-llm-cost-benchmarks/">vubla2025.github.io/ai-creator-llm-cost-benchmarks</a> &middot; Powered by <a href="https://aipick.tech/">aipick.tech</a> &middot; <a href="https://github.com/VuBLA2025/can-i-run-llm">can-i-run-llm CLI</a>
+    </footer>
+  </article>
+</body>
+</html>
