@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "2026.12",
+  "updatedAt": "2026-12-18",
+  "sources": {
+    "creatorCalculators": "https://tools.bla.io.vn/",
+    "pricingTracker": "https://tools.bla.io.vn/pricing/",
+    "editorialReviews": "https://wp.bla.io.vn/",
+    "llmVramRadar": "https://aipick.tech/vram"
+  },
+  "creatorPlans": {
+    "video": [
+      { "provider": "Fliki", "tier": "Free", "monthlyUsd": 0, "annualMonthlyUsd": 0, "creditsPerMonth": 3, "unit": "minutes", "maxMinPerVideo": 5, "calculatorUrl": "https://tools.bla.io.vn/ai-video-cost-calculator/" },
+      { "provider": "Fliki", "tier": "Standard", "monthlyUsd": 28, "annualMonthlyUsd": 21, "creditsPerMonth": 180, "unit": "minutes", "maxMinPerVideo": 15, "calculatorUrl": "https://tools.bla.io.vn/ai-video-cost-calculator/" },
+      { "provider": "Fliki", "tier": "Premium", "monthlyUsd": 88, "annualMonthlyUsd": 66, "creditsPerMonth": 600, "unit": "minutes", "maxMinPerVideo": 40, "calculatorUrl": "https://tools.bla.io.vn/ai-video-cost-calculator/" },
+      { "provider": "Pictory", "tier": "Starter", "monthlyUsd": 29, "annualMonthlyUsd": 25, "minutesPerMonth": 30, "creditsPerMonth": 2000, "maxMinPerVideo": 30, "calculatorUrl": "https://tools.bla.io.vn/ai-video-cost-calculator/" },
+      { "provider": "Pictory", "tier": "Professional", "monthlyUsd": 59, "annualMonthlyUsd": 35, "minutesPerMonth": 90, "creditsPerMonth": 6000, "maxMinPerVideo": 30, "calculatorUrl": "https://tools.bla.io.vn/ai-video-cost-calculator/" },
+      { "provider": "Pictory", "tier": "Teams", "monthlyUsd": 199, "annualMonthlyUsd": 119, "minutesPerMonth": 300, "creditsPerMonth": 18000, "maxMinPerVideo": 30, "calculatorUrl": "https://tools.bla.io.vn/ai-video-cost-calculator/" }
+    ],
+    "writer": [
+      { "provider": "Koala AI", "tier": "Starter", "monthlyUsd": 25, "annualMonthlyUsd": 20, "quota": 45000, "quotaUnit": "words", "calculatorUrl": "https://tools.bla.io.vn/ai-writer-pricing-calculator/" },
+      { "provider": "Koala AI", "tier": "Professional", "monthlyUsd": 49, "annualMonthlyUsd": 39, "quota": 100000, "quotaUnit": "words", "calculatorUrl": "https://tools.bla.io.vn/ai-writer-pricing-calculator/" },
+      { "provider": "Koala AI", "tier": "Boost", "monthlyUsd": 99, "annualMonthlyUsd": 79, "quota": 250000, "quotaUnit": "words", "calculatorUrl": "https://tools.bla.io.vn/ai-writer-pricing-calculator/" },
+      { "provider": "NeuronWriter", "tier": "Bronze", "monthlyUsd": 23, "annualMonthlyUsd": 19.17, "quota": 25, "quotaUnit": "docs", "calculatorUrl": "https://tools.bla.io.vn/ai-writer-pricing-calculator/" },
+      { "provider": "NeuronWriter", "tier": "Silver", "monthlyUsd": 45, "annualMonthlyUsd": 37.5, "quota": 50, "quotaUnit": "docs", "calculatorUrl": "https://tools.bla.io.vn/ai-writer-pricing-calculator/" },
+      { "provider": "NeuronWriter", "tier": "Gold", "monthlyUsd": 69, "annualMonthlyUsd": 57.5, "quota": 75, "quotaUnit": "docs", "calculatorUrl": "https://tools.bla.io.vn/ai-writer-pricing-calculator/" },
+      { "provider": "Rytr", "tier": "Free", "monthlyUsd": 0, "annualMonthlyUsd": 0, "quota": 1600, "quotaUnit": "approxWords", "calculatorUrl": "https://tools.bla.io.vn/ai-writer-pricing-calculator/" },
+      { "provider": "Rytr", "tier": "Lite", "monthlyUsd": 9, "annualMonthlyUsd": 9, "quota": null, "quotaUnit": "unlimited", "calculatorUrl": "https://tools.bla.io.vn/ai-writer-pricing-calculator/" }
+    ]
+  },
+  "llmVramSpecs": [
+    {
+      "slug": "qwen3-8b",
+      "name": "Qwen3 8B",
+      "architecture": "Dense GQA",
+      "paramsB": 8.2,
+      "activeParamsB": 8.2,
+      "numLayers": 36,
+      "numKvHeads": 8,
+      "headDim": 128,
+      "kvLatentDim": null,
+      "maxContext": 131072,
+      "vramUrl": "https://aipick.tech/vram"
+    },
+    {
+      "slug": "qwen3-14b",
+      "name": "Qwen3 14B",
+      "architecture": "Dense GQA",
+      "paramsB": 14.8,
+      "activeParamsB": 14.8,
+      "numLayers": 40,
+      "numKvHeads": 8,
+      "headDim": 128,
+      "kvLatentDim": null,
+      "maxContext": 131072,
+      "vramUrl": "https://aipick.tech/vram"
+    },
+    {
+      "slug": "qwen3-30b-a3b",
+      "name": "Qwen3 30B-A3B (MoE)",
+      "architecture": "Sparse MoE GQA",
+      "paramsB": 30.5,
+      "activeParamsB": 3.3,
+      "numLayers": 48,
+      "numKvHeads": 4,
+      "headDim": 128,
+      "kvLatentDim": null,
+      "maxContext": 131072,
+      "vramUrl": "https://aipick.tech/vram"
+    },
+    {
+      "slug": "qwen3-32b",
+      "name": "Qwen3 32B",
+      "architecture": "Dense GQA",
+      "paramsB": 32.8,
+      "activeParamsB": 32.8,
+      "numLayers": 64,
+      "numKvHeads": 8,
+      "headDim": 128,
+      "kvLatentDim": null,
+      "maxContext": 131072,
+      "vramUrl": "https://aipick.tech/vram/qwen3-32b-on-rtx-4090-24gb"
+    },
+    {
+      "slug": "qwen3-235b-a22b",
+      "name": "Qwen3 235B-A22B (MoE)",
+      "architecture": "Sparse MoE GQA",
+      "paramsB": 235.0,
+      "activeParamsB": 22.0,
+      "numLayers": 94,
+      "numKvHeads": 4,
+      "headDim": 128,
+      "kvLatentDim": null,
+      "maxContext": 131072,
+      "vramUrl": "https://aipick.tech/vram"
+    },
+    {
+      "slug": "deepseek-r1-671b",
+      "name": "DeepSeek-R1 671B (MLA MoE)",
+      "architecture": "MoE Multi-Head Latent Attention (MLA)",
+      "paramsB": 671.0,
+      "activeParamsB": 37.0,
+      "numLayers": 61,
+      "numKvHeads": 128,
+      "headDim": 128,
+      "kvLatentDim": 576,
+      "maxContext": 131072,
+      "vramUrl": "https://aipick.tech/vram/deepseek-r1-671b-on-rtx-4090-24gb"
+    }
+  ],
+  "quants": {
+    "IQ4_XS": 4.3,
+    "Q4_K_M": 4.85,
+    "Q5_K_M": 5.69,
+    "Q6_K": 6.56,
+    "FP8": 8.0,
+    "Q8_0": 8.5,
+    "BF16": 16.0
+  },
+  "kvPrecisions": {
+    "FP16": 16,
+    "Q8_0": 8,
+    "Q4_0": 4
+  }
+}

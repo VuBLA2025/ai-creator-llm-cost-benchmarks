@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026 AI Creator &amp; Local LLM Cost Benchmark Explorer | Open Dataset</title>
+  <meta name="description" content="Open 2026 benchmark dataset and interactive calculators comparing AI video, voiceover &amp; SEO writer credit plans against local GQA/MLA LLM VRAM and API budgets.">
+  <link rel="canonical" href="https://vubla2025.github.io/ai-creator-llm-cost-benchmarks/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="2026 AI Creator &amp; Local LLM Cost Benchmark Explorer">
+  <meta property="og:description" content="Interactive calculators and open JSON benchmarks for Fliki, Pictory, Koala, NeuronWriter, Make operations, and GQA/MLA KV-cache LLM VRAM sizing.">
+  <meta property="og:url" content="https://vubla2025.github.io/ai-creator-llm-cost-benchmarks/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "2026 AI Creator & Local LLM Cost Benchmark Explorer",
+        "url": "https://vubla2025.github.io/ai-creator-llm-cost-benchmarks/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "isBasedOn": [
+          "https://tools.bla.io.vn/",
+          "https://aipick.tech/vram"
+        ]
+      },
+      {
+        "@type": "Dataset",
+        "name": "2026 AI Creator Pricing & GQA/MLA LLM Architecture Benchmarks",
+        "description": "Structured pricing tiers for AI video, SEO writing, and open-weight LLM KV-cache parameters.",
+        "url": "https://vubla2025.github.io/ai-creator-llm-cost-benchmarks/",
+        "distribution": {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://vubla2025.github.io/ai-creator-llm-cost-benchmarks/benchmarks-2026.json"
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111a2e;
+      --card-2: #16223b;
+      --border: #253659;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #2563eb;
+      --green: #34d399;
+      --amber: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 28px;
+    }
+    .brand { font-weight: 700; font-size: 16px; color: #fff; }
+    .nav { display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; }
+    .eyebrow {
+      display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 8px;
+    }
+    h1 { margin: 0 0 12px; font-size: clamp(26px, 4vw, 40px); line-height: 1.18; color: #fff; }
+    h2 { margin: 0 0 12px; font-size: 22px; color: #fff; }
+    h3 { margin: 0 0 8px; font-size: 17px; color: #fff; }
+    .lead { max-width: 780px; color: var(--muted); font-size: 17px; margin: 0 0 22px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 9px;
+      font-weight: 600; font-size: 14px; border: 1px solid var(--border); background: var(--card); color: #fff;
+    }
+    .btn-primary { background: var(--accent-2); border-color: var(--accent-2); }
+    .btn:hover { text-decoration: none; border-color: var(--accent); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 20px; margin-bottom: 32px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px;
+    }
+    label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 5px; }
+    input, select {
+      width: 100%; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card-2); color: #fff; font-size: 15px; margin-bottom: 14px;
+    }
+    .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 12px 0 16px; }
+    .stat { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+    .stat span { display: block; font-size: 12px; color: var(--muted); }
+    .stat strong { font-size: 20px; color: #fff; }
+    .ok { color: var(--green) !important; }
+    .warn { color: var(--amber) !important; }
+    .table-wrap { overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; font-size: 12.5px; text-transform: uppercase; letter-spacing: .04em; }
+    .link-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 14px; }
+    .link-tile {
+      display: block; padding: 14px; border-radius: 10px; background: var(--card-2); border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .link-tile strong { display: block; color: #fff; margin-bottom: 4px; font-size: 14.5px; }
+    .link-tile span { font-size: 13px; color: var(--muted); }
+    .link-tile:hover { border-color: var(--accent); text-decoration: none; }
+    code { background: var(--card-2); padding: 2px 6px; border-radius: 5px; font-size: 13px; color: #7dd3fc; }
+    footer { margin-top: 42px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 13.5px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <span class="brand">AI Creator &amp; Local LLM Cost Benchmarks (2026)</span>
+      <nav class="nav" aria-label="Companion Tools">
+        <a href="https://tools.bla.io.vn/">Creator Tools Hub</a>
+        <a href="https://aipick.tech/">LLM API &amp; GPU Radar</a>
+        <a href="https://aipick.tech/vram">VRAM Calculator</a>
+        <a href="https://wp.bla.io.vn/">Editorial Guides</a>
+        <a href="https://github.com/VuBLA2025/ai-creator-llm-cost-benchmarks">GitHub Repo</a>
+      </nav>
+    </header>
+
+    <span class="eyebrow">OPEN DATASET &amp; INTERACTIVE BENCHMARK SUITE</span>
+    <h1>2026 AI Creator Budgets &amp; Local GQA/MLA LLM VRAM Math</h1>
+    <p class="lead">
+      Benchmark actual monthly production costs across AI video, voiceover, SEO writing, and automation plans alongside exact transformer weight + GQA/MLA KV-cache VRAM requirements. All client-side calculators below share the verified 2026 dataset with <a href="https://tools.bla.io.vn/">tools.bla.io.vn</a> and <a href="https://aipick.tech/">aipick.tech</a>.
+    </p>
+    <div class="pill-row">
+      <a class="btn btn-primary" href="https://tools.bla.io.vn/ai-video-cost-calculator/">Full AI Video Cost Calculator &rarr;</a>
+      <a class="btn btn-primary" href="https://aipick.tech/vram">840+ Model &times; GPU VRAM Matrix &rarr;</a>
+      <a class="btn" href="./benchmarks-2026.json">Download Raw JSON Dataset</a>
+      <a class="btn" href="https://wp.bla.io.vn/how-to-estimate-ai-video-and-automation-costs-before-buying-a-plan/">Cost Methodology Guide</a>
+    </div>
+
+    <div class="grid-2">
+      <section class="card" aria-labelledby="creator-calc-heading">
+        <h2 id="creator-calc-heading">1. Creator Production Credit Estimator</h2>
+        <p style="font-size:14px;color:var(--muted);margin-top:0;">Size monthly video minutes, voice narration, and SEO article quotas before locking into annual tiers.</p>
+        <label for="c-videos">Videos per month</label>
+        <input id="c-videos" type="number" min="1" max="300" value="12">
+        <label for="c-mins">Average minutes per finished video (1.6x–2.0x credit buffer included for retakes)</label>
+        <input id="c-mins" type="number" min="1" max="60" value="6">
+        <label for="c-words">Monthly SEO articles word volume (words)</label>
+        <input id="c-words" type="number" min="0" max="500000" step="5000" value="40000">
+        <div class="stat-grid">
+          <div class="stat"><span>Buffered video credits needed</span><strong id="out-credits">122 credits</strong></div>
+          <div class="stat"><span>Recommended monthly stack</span><strong id="out-stack" class="ok">$46 / mo</strong></div>
+        </div>
+        <p id="out-creator-detail" style="font-size:14px;color:var(--text);margin:0 0 14px;"></p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:13.5px;">
+          <a href="https://tools.bla.io.vn/ai-voiceover-cost-calculator/">AI Voiceover Cost Calculator &rarr;</a>
+          <a href="https://tools.bla.io.vn/ai-writer-pricing-calculator/">AI Writer Tier Calculator &rarr;</a>
+          <a href="https://tools.bla.io.vn/make-operations-calculator/">Make Operations Calculator &rarr;</a>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="llm-calc-heading">
+        <h2 id="llm-calc-heading">2. GQA vs MLA KV-Cache &amp; VRAM Estimator</h2>
+        <p style="font-size:14px;color:var(--muted);margin-top:0;">Exact formula matching <a href="https://aipick.tech/vram">aipick.tech/vram</a>: includes architecture KV compression for DeepSeek MLA.</p>
+        <label for="l-model">Open-weight model</label>
+        <select id="l-model">
+          <option value="qwen3-8b">Qwen3 8B (Dense GQA 8 heads)</option>
+          <option value="qwen3-14b">Qwen3 14B (Dense GQA 8 heads)</option>
+          <option value="qwen3-30b-a3b">Qwen3 30B-A3B MoE (4 KV heads, 3.3B active)</option>
+          <option value="qwen3-32b" selected>Qwen3 32B (Dense GQA 8 heads)</option>
+          <option value="qwen3-235b-a22b">Qwen3 235B-A22B MoE (4 KV heads, 22B active)</option>
+          <option value="deepseek-r1-671b">DeepSeek-R1 671B (MoE MLA kv_lora_rank=576)</option>
+        </select>
+        <label for="l-quant">Weight quantization</label>
+        <select id="l-quant">
+          <option value="IQ4_XS">IQ4_XS (4.30 bpw)</option>
+          <option value="Q4_K_M" selected>Q4_K_M (4.85 bpw)</option>
+          <option value="Q5_K_M">Q5_K_M (5.69 bpw)</option>
+          <option value="Q6_K">Q6_K (6.56 bpw)</option>
+          <option value="Q8_0">Q8_0 (8.50 bpw)</option>
+        </select>
+        <label for="l-ctx">Context length &amp; KV precision</label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <select id="l-ctx">
+            <option value="8192">8K context</option>
+            <option value="16384" selected>16K context</option>
+            <option value="32768">32K context</option>
+            <option value="65536">64K context</option>
+            <option value="131072">128K context</option>
+          </select>
+          <select id="l-kv">
+            <option value="FP16" selected>FP16 KV (16-bit)</option>
+            <option value="Q8_0">Q8_0 KV (8-bit)</option>
+            <option value="Q4_0">Q4_0 KV (4-bit)</option>
+          </select>
+        </div>
+        <div class="stat-grid">
+          <div class="stat"><span>Total VRAM Required</span><strong id="out-vram" class="warn">24.1 GB</strong></div>
+          <div class="stat"><span>KV Cache Portion</span><strong id="out-kv">4.29 GB</strong></div>
+        </div>
+        <p id="out-llm-detail" style="font-size:14px;color:var(--text);margin:0 0 12px;"></p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:13.5px;">
+          <a href="https://aipick.tech/vram/qwen3-32b-on-rtx-4090-24gb">Qwen3 32B on RTX 4090 &rarr;</a>
+          <a href="https://aipick.tech/pick/best-llm-for-24gb-rtx-4090-3090">Best 24GB GPU Models &rarr;</a>
+          <a href="https://aipick.tech/pick/ai-voice-automation-stack">AI Voice &amp; Automation Stack &rarr;</a>
+        </div>
+      </section>
+    </div>
+
+    <section class="card" style="margin-bottom:28px;">
+      <h2>2026 Reference Tier Matrix (AI Video &amp; SEO Writers)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Tool &amp; Plan</th><th>Monthly</th><th>Annual / mo</th><th>Included Quota</th><th>Interactive Estimator</th><th>Deep Review</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Fliki Standard</td><td>$28</td><td>$21</td><td>180 credits (max 15m/video, 1080p)</td><td><a href="https://tools.bla.io.vn/ai-video-cost-calculator/">Video Cost Calculator</a></td><td><a href="https://wp.bla.io.vn/fliki-pricing-2026-free-vs-standard-vs-premium/">Fliki Pricing Guide</a></td></tr>
+            <tr><td>Fliki Premium</td><td>$88</td><td>$66</td><td>600 credits (max 40m/video, API)</td><td><a href="https://tools.bla.io.vn/ai-voiceover-cost-calculator/">Voiceover Calculator</a></td><td><a href="https://wp.bla.io.vn/fliki-pricing-2026-free-vs-standard-vs-premium/">Standard vs Premium</a></td></tr>
+            <tr><td>Pictory Starter</td><td>$29</td><td>$25</td><td>30 video mins / 2,000 credits</td><td><a href="https://tools.bla.io.vn/ai-video-roi-calculator/">Video ROI Calculator</a></td><td><a href="https://tools.bla.io.vn/pricing/">Live Price Tracker</a></td></tr>
+            <tr><td>Pictory Professional</td><td>$59</td><td>$35</td><td>90 video mins / 6,000 credits</td><td><a href="https://tools.bla.io.vn/ai-stack-finder/">Creator Stack Finder</a></td><td><a href="https://wp.bla.io.vn/how-to-estimate-ai-video-and-automation-costs-before-buying-a-plan/">Cost Benchmark Guide</a></td></tr>
+            <tr><td>Koala AI Starter</td><td>$25</td><td>$20</td><td>45,000 SEO words</td><td><a href="https://tools.bla.io.vn/ai-writer-pricing-calculator/">Writer Tier Calculator</a></td><td><a href="https://wp.bla.io.vn/koala-ai-pricing-2026-2027/">Koala Pricing 2026</a></td></tr>
+            <tr><td>NeuronWriter Bronze</td><td>$23</td><td>$19.17</td><td>25 docs + 15,000 AI credits</td><td><a href="https://tools.bla.io.vn/seo-content-brief-generator/">SEO Brief Generator</a></td><td><a href="https://tools.bla.io.vn/serp-snippet-preview/">SERP Snippet Preview</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" style="margin-bottom:28px;">
+      <h2>Local LLM &amp; Cloud GPU Cost Benchmarks (CLI: <code>npx can-i-run-llm</code>)</h2>
+      <p style="font-size:14px;color:var(--muted);margin-top:0;">Inspect any HuggingFace repo or GGUF live without downloading gigabytes of weights first via <a href="https://github.com/VuBLA2025/can-i-run-llm">can-i-run-llm</a> and <a href="https://aipick.tech/">aipick.tech</a>.</p>
+      <div class="link-grid">
+        <a class="link-tile" href="https://aipick.tech/vram/qwen3-32b-on-rtx-4090-24gb">
+          <strong>Qwen3 32B on RTX 4090 24GB</strong>
+          <span>IQ4_XS (22.9 GB tight fit) vs Q4_K_M CPU offload breakdown &rarr;</span>
+        </a>
+        <a class="link-tile" href="https://aipick.tech/vram/deepseek-r1-671b-on-rtx-4090-24gb">
+          <strong>DeepSeek-R1 671B MLA Memory Math</strong>
+          <span>See why kv_lora_rank=576 shrinks KV cache &gt;90% vs standard GQA &rarr;</span>
+        </a>
+        <a class="link-tile" href="https://aipick.tech/pick/best-local-coding-llm-16gb-vram">
+          <strong>Best Local Coding LLM (16GB VRAM)</strong>
+          <span>Qwen3 14B, Qwen3 30B-A3B MoE &amp; quant trade-offs &rarr;</span>
+        </a>
+        <a class="link-tile" href="https://aipick.tech/pick/apple-silicon-mac-llm-picker">
+          <strong>Apple Silicon Unified Memory Picker</strong>
+          <span>M4 Max 64GB/128GB &amp; M3 Ultra 192GB tok/s benchmarks &rarr;</span>
+        </a>
+        <a class="link-tile" href="https://aipick.tech/pick/cheapest-llm-api-with-prompt-caching">
+          <strong>Cheapest LLM APIs + Prompt Caching</strong>
+          <span>Compare live OpenRouter token &amp; cached-read costs &rarr;</span>
+        </a>
+        <a class="link-tile" href="https://aipick.tech/cost/gpt-oss-20b-batch-vs-gpt-5-nano">
+          <strong>API Cost Comparison: 20B Batch vs 5 Nano</strong>
+          <span>Monthly 10M–100M token workload cost delta &rarr;</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Complete Free Browser Creator Utilities (No Sign-Up)</h2>
+      <div class="link-grid">
+        <a class="link-tile" href="https://tools.bla.io.vn/srt-scene-splitter/">
+          <strong>SRT Scene Splitter</strong>
+          <span>Convert narration scripts directly into frame-accurate SubRip (.srt) caption blocks.</span>
+        </a>
+        <a class="link-tile" href="https://tools.bla.io.vn/youtube-script-duration-calculator/">
+          <strong>YouTube Script Duration Calculator</strong>
+          <span>Estimate spoken duration at 110–185 WPM and pipe directly into SRT timing.</span>
+        </a>
+        <a class="link-tile" href="https://tools.bla.io.vn/make-operations-calculator/">
+          <strong>Make.com Operations Calculator</strong>
+          <span>Model webhook, AI API, and upload batching before hitting monthly op overages.</span>
+        </a>
+        <a class="link-tile" href="https://wp.bla.io.vn/make-tutorial-turn-your-fliki-videos-into-automatic-youtube-uploads-in-5-steps/">
+          <strong>Automate Video Uploads (Make Tutorial)</strong>
+          <span>Step-by-step pipeline connecting script generation, video renders, and YouTube upload.</span>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      Open dataset MIT &copy; 2026 <a href="https://github.com/VuBLA2025">VuBLA2025</a>. Companion web apps: <a href="https://tools.bla.io.vn/">tools.bla.io.vn</a> | <a href="https://aipick.tech/">aipick.tech</a> | <a href="https://wp.bla.io.vn/">wp.bla.io.vn</a>.
+    </footer>
+  </div>
+
+  <script>
+    const MODELS = {
+      'qwen3-8b': { paramsB: 8.2, activeB: 8.2, layers: 36, kvHeads: 8, headDim: 128, mla: 0 },
+      'qwen3-14b': { paramsB: 14.8, activeB: 14.8, layers: 40, kvHeads: 8, headDim: 128, mla: 0 },
+      'qwen3-30b-a3b': { paramsB: 30.5, activeB: 3.3, layers: 48, kvHeads: 4, headDim: 128, mla: 0 },
+      'qwen3-32b': { paramsB: 32.8, activeB: 32.8, layers: 64, kvHeads: 8, headDim: 128, mla: 0 },
+      'qwen3-235b-a22b': { paramsB: 235.0, activeB: 22.0, layers: 94, kvHeads: 4, headDim: 128, mla: 0 },
+      'deepseek-r1-671b': { paramsB: 671.0, activeB: 37.0, layers: 61, kvHeads: 128, headDim: 128, mla: 576 }
+    };
+    const BPW = { IQ4_XS: 4.3, Q4_K_M: 4.85, Q5_K_M: 5.69, Q6_K: 6.56, Q8_0: 8.5 };
+    const KV_BITS = { FP16: 16, Q8_0: 8, Q4_0: 4 };
+
+    function updateCreator() {
+      const videos = Math.max(1, Number(document.getElementById('c-videos').value || 12));
+      const mins = Math.max(1, Number(document.getElementById('c-mins').value || 6));
+      const words = Math.max(0, Number(document.getElementById('c-words').value || 0));
+      const bufferedCredits = Math.ceil(videos * mins * 1.7);
+      const videoPlan = bufferedCredits <= 180
+        ? { name: 'Fliki Standard ($21/mo annual)', cost: 21 }
+        : { name: 'Fliki Premium ($66/mo annual)', cost: 66 };
+      const writerPlan = words === 0
+        ? { name: 'No AI Writer', cost: 0 }
+        : words <= 45000
+          ? { name: 'Koala Starter ($20/mo annual)', cost: 20 }
+          : words <= 100000
+            ? { name: 'Koala Pro ($39/mo annual)', cost: 39 }
+            : { name: 'Koala Boost ($79/mo annual)', cost: 79 };
+      const makeOps = videos * 18;
+      document.getElementById('out-credits').textContent = bufferedCredits + ' credits';
+      document.getElementById('out-stack').textContent = '$' + (videoPlan.cost + writerPlan.cost) + ' / mo';
+      document.getElementById('out-creator-detail').textContent =
+        videoPlan.name + (writerPlan.cost ? ' + ' + writerPlan.name : '') +
+        ' (~' + makeOps + ' Make ops/mo for automated publishing).';
+    }
+
+    function updateLlm() {
+      const m = MODELS[document.getElementById('l-model').value];
+      const bpw = BPW[document.getElementById('l-quant').value];
+      const ctx = Number(document.getElementById('l-ctx').value);
+      const kvBits = KV_BITS[document.getElementById('l-kv').value];
+      const weightsGb = (m.paramsB * bpw) / 8;
+      const kvBytesPerTok = m.mla > 0
+        ? m.layers * m.mla * (kvBits / 8)
+        : 2 * m.layers * m.kvHeads * m.headDim * (kvBits / 8);
+      const kvGb = (kvBytesPerTok * ctx) / 1e9;
+      const overheadGb = 0.75 + 0.045 * Math.sqrt(m.paramsB) + (ctx >= 65536 ? 0.65 : 0.25);
+      const total = weightsGb + kvGb + overheadGb;
+      document.getElementById('out-vram').textContent = total.toFixed(2) + ' GB';
+      document.getElementById('out-kv').textContent = kvGb.toFixed(2) + ' GB';
+      const targetGpu = total <= 15.5 ? '16GB GPU / M4 24GB' : total <= 23.3 ? 'RTX 4090 / 3090 24GB' : total <= 31 ? 'RTX 5090 32GB' : total <= 47 ? 'Dual 3090 / A40 48GB' : 'Multi-GPU Cloud / Mac Studio';
+      document.getElementById('out-llm-detail').textContent =
+        'Weights: ' + weightsGb.toFixed(2) + ' GB + KV (' + (m.mla ? 'MLA' : 'GQA') + '): ' + kvGb.toFixed(2) + ' GB + Overhead: ' + overheadGb.toFixed(2) + ' GB -> Fits: ' + targetGpu + '.';
+    }
+
+    ['c-videos', 'c-mins', 'c-words'].forEach((id) => document.getElementById(id).addEventListener('input', updateCreator));
+    ['l-model', 'l-quant', 'l-ctx', 'l-kv'].forEach((id) => document.getElementById(id).addEventListener('change', updateLlm));
+    updateCreator();
+    updateLlm();
+  </script>
+</body>
+</html>

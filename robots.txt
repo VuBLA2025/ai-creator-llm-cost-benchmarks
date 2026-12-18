@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vubla2025.github.io/ai-creator-llm-cost-benchmarks/sitemap.xml
