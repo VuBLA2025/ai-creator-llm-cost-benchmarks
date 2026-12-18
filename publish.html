@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Mobile Copy Helper — 2 Bài Dev.to / Hashnode</title>
+  <style>
+    :root { --bg:#0b1120; --card:#111a2e; --border:#253659; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --btn:#2563eb; --ok:#10b981; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; padding:18px 14px 48px; }
+    .wrap { max-width:740px; margin:0 auto; }
+    h1 { font-size:21px; margin:0 0 8px; color:#fff; }
+    p { color:var(--muted); font-size:14px; margin:0 0 16px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:18px; }
+    .card h2 { font-size:16.5px; margin:0 0 8px; color:#fff; }
+    .row { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:10px; }
+    button, a.btn {
+      display:inline-flex; align-items:center; justify-content:center; padding:11px 16px; border-radius:9px;
+      border:1px solid var(--border); background:var(--btn); color:#fff; font-weight:600; font-size:14px;
+      cursor:pointer; text-decoration:none;
+    }
+    a.btn-sec { background:#1e293b; }
+    textarea {
+      width:100%; height:140px; background:#09101f; color:#cbd5e1; border:1px solid var(--border);
+      border-radius:8px; padding:10px; font-family:ui-monospace,monospace; font-size:12px;
+    }
+    .status { font-size:13px; color:var(--ok); font-weight:600; min-height:20px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Copy 1 chạm trên điện thoại (Dev.to / Hashnode)</h1>
+    <p>Cả 2 bài này đã sống sẵn dạng HTML chuẩn SEO trên <code>vubla2025.github.io</code>. Nếu anh muốn nhân thêm backlink trên Dev.to / Hashnode ngay bằng điện thoại, bấm nút Copy rồi dán vào trình soạn thảo.</p>
+
+    <div class="card">
+      <h2>Bài 1: Faceless YouTube &amp; AI SEO Workflows Cost (8+ link tools.bla.io.vn + wp.bla.io.vn)</h2>
+      <div class="row">
+        <button type="button" onclick="copyMd('./articles/01-devto-faceless-youtube-ai-cost-benchmarks-2026.md', 'ta1', 'st1')">Copy Markdown Bài 1</button>
+        <a class="btn btn-sec" href="./faceless-youtube-ai-cost-benchmarks-2026/" target="_blank">Xem bản Live HTML</a>
+        <a class="btn btn-sec" href="https://dev.to/new" target="_blank" rel="noopener">Mở Dev.to /new</a>
+      </div>
+      <div id="st1" class="status"></div>
+      <textarea id="ta1" readonly>Đang tải...</textarea>
+    </div>
+
+    <div class="card">
+      <h2>Bài 2: GQA vs DeepSeek MLA LLM VRAM &amp; API Math (link aipick.tech/vram, /pick/*, /cost/*)</h2>
+      <div class="row">
+        <button type="button" onclick="copyMd('./articles/02-devto-local-llm-vram-gqa-mla-vs-cloud-gpu-2026.md', 'ta2', 'st2')">Copy Markdown Bài 2</button>
+        <a class="btn btn-sec" href="./local-llm-vram-gqa-mla-vs-cloud-gpu-2026/" target="_blank">Xem bản Live HTML</a>
+        <a class="btn btn-sec" href="https://dev.to/new" target="_blank" rel="noopener">Mở Dev.to /new</a>
+      </div>
+      <div id="st2" class="status"></div>
+      <textarea id="ta2" readonly>Đang tải...</textarea>
+    </div>
+  </div>
+
+  <script>
+    async function loadInto(url, taId) {
+      const res = await fetch(url);
+      document.getElementById(taId).value = await res.text();
+    }
+    loadInto('./articles/01-devto-faceless-youtube-ai-cost-benchmarks-2026.md', 'ta1');
+    loadInto('./articles/02-devto-local-llm-vram-gqa-mla-vs-cloud-gpu-2026.md', 'ta2');
+
+    async function copyMd(url, taId, stId) {
+      const ta = document.getElementById(taId);
+      const st = document.getElementById(stId);
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(ta.value);
+        } else {
+          ta.select();
+          document.execCommand('copy');
+        }
+        st.textContent = 'Đã copy toàn bộ Markdown! Chỉ việc dán vào Dev.to hoặc Hashnode.';
+      } catch (_) {
+        ta.focus();
+        ta.select();
+        document.execCommand('copy');
+        st.textContent = 'Đã chọn sẵn nội dung trong khung, bấm Copy nếu máy hỏi quyền.';
+      }
+    }
+  </script>
+</body>
+</html>

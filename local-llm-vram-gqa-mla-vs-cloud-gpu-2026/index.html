@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why params * 0.7 Lies About LLM VRAM in 2026: Exact GQA vs DeepSeek MLA KV-Cache Math</title>
+  <meta name="description" content="How grouped-query attention (GQA), DeepSeek Multi-Head Latent Attention (kv_lora_rank=576), and MoE active parameters change your 24GB/32GB GPU and API cost math.">
+  <link rel="canonical" href="https://vubla2025.github.io/ai-creator-llm-cost-benchmarks/local-llm-vram-gqa-mla-vs-cloud-gpu-2026/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Why params * 0.7 Lies About LLM VRAM in 2026: GQA vs DeepSeek MLA">
+  <meta property="og:description" content="Exact weight + GQA/MLA KV-cache VRAM formulas synced with aipick.tech and npx can-i-run-llm.">
+  <meta property="og:url" content="https://vubla2025.github.io/ai-creator-llm-cost-benchmarks/local-llm-vram-gqa-mla-vs-cloud-gpu-2026/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Why params * 0.7 Lies About LLM VRAM in 2026: Exact GQA vs DeepSeek MLA KV-Cache & Cloud Break-Even Math",
+    "datePublished": "2026-12-18",
+    "dateModified": "2026-12-18",
+    "author": { "@type": "Person", "name": "VuBLA2025", "url": "https://github.com/VuBLA2025" },
+    "mainEntityOfPage": "https://vubla2025.github.io/ai-creator-llm-cost-benchmarks/local-llm-vram-gqa-mla-vs-cloud-gpu-2026/"
+  }
+  </script>
+  <style>
+    :root { --bg:#0b1120; --card:#111a2e; --card-2:#16223b; --border:#253659; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.72; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .container { max-width:860px; margin:0 auto; padding:28px 20px 64px; }
+    .topbar { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; padding-bottom:16px; border-bottom:1px solid var(--border); margin-bottom:28px; font-size:14px; }
+    h1 { font-size:clamp(26px,4vw,38px); line-height:1.2; color:#fff; margin:0 0 14px; }
+    h2 { font-size:22px; color:#fff; margin:34px 0 12px; border-top:1px solid var(--border); padding-top:24px; }
+    h3 { font-size:18px; color:#fff; margin:20px 0 8px; }
+    pre { background:var(--card-2); border:1px solid var(--border); border-radius:10px; padding:14px 16px; overflow-x:auto; font-size:13.5px; color:#bae6fd; }
+    code { background:var(--card-2); padding:2px 6px; border-radius:5px; font-size:13.5px; color:#7dd3fc; }
+    pre code { background:none; padding:0; }
+    .callout { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; margin:20px 0; }
+    footer { margin-top:44px; padding-top:18px; border-top:1px solid var(--border); font-size:13.5px; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <article class="container">
+    <header class="topbar">
+      <a href="../">&larr; Interactive Benchmark Explorer</a>
+      <nav style="display:flex;flex-wrap:wrap;gap:14px;">
+        <a href="https://aipick.tech/">LLM API &amp; GPU Radar</a>
+        <a href="https://aipick.tech/vram">840+ VRAM Matrix</a>
+        <a href="https://tools.bla.io.vn/">Creator Tools Hub</a>
+      </nav>
+    </header>
+
+    <h1>Why <code>params * 0.7</code> Lies About LLM VRAM in 2026: Exact GQA vs DeepSeek MLA KV-Cache &amp; Cloud Break-Even Math</h1>
+    <p>Everyone quotes <code>params * 0.7</code> to guess whether an open-weight LLM fits on an <strong>RTX 4090 24GB</strong> or <strong>MacBook Pro 64GB</strong>. In 2026, that rule fails on almost every modern release for two architectural reasons:</p>
+    <ol>
+      <li><strong>Long-context KV-cache dominance</strong>: At <code>32K&ndash;128K</code> context windows, FP16 KV memory easily exceeds weight quantization savings.</li>
+      <li><strong>Sparse MoE &amp; DeepSeek MLA</strong>: Models like <strong>Qwen3 30B-A3B</strong> (<code>3.3B</code> active params) and <strong>DeepSeek-R1 671B</strong> (<code>kv_lora_rank=576</code>) decouple VRAM footprint, KV-cache growth, and decode speed.</li>
+    </ol>
+
+    <div class="callout">
+      <strong>Open Engine &amp; Live Telemetry:</strong>
+      <ul style="margin:8px 0 0;padding-left:20px;">
+        <li><a href="https://aipick.tech/vram">840+ Model &times; GPU VRAM Matrix (aipick.tech/vram)</a></li>
+        <li><a href="../">Interactive GQA/MLA Explorer</a> &amp; <a href="../benchmarks-2026.json">benchmarks-2026.json</a></li>
+        <li><a href="https://github.com/VuBLA2025/can-i-run-llm">npx can-i-run-llm (Zero-Dependency CLI)</a></li>
+      </ul>
+    </div>
+
+    <h2>1. Exact KV-Cache Bytes per Token: Standard GQA vs. DeepSeek MLA</h2>
+    <pre><code>1) Weights (GB) = (total_params_B * bits_per_weight) / 8
+
+2) KV Cache per token (bytes):
+   - Standard GQA (Qwen3, Llama 3/4, Gemma 3, Mistral):
+     2 * num_hidden_layers * num_key_value_heads * head_dim * (kv_bits / 8)
+
+   - DeepSeek Multi-Head Latent Attention (MLA):
+     num_hidden_layers * kv_lora_rank * (kv_bits / 8)
+
+3) Runtime Overhead (GB) = 0.75 + 0.045 * sqrt(total_params_B) + (ctx &gt;= 65536 ? 0.65 : 0.25)</code></pre>
+
+    <h3>Case A: Qwen3 32B (Dense GQA) on RTX 4090 24GB (23.3 GB usable)</h3>
+    <ul>
+      <li><code>paramsB = 32.8</code>, <code>num_hidden_layers = 64</code>, <code>num_key_value_heads = 8</code>, <code>head_dim = 128</code></li>
+      <li>At <code>16K</code> context (FP16 KV): <code>2 * 64 * 8 * 128 * 2 = 262,144</code> bytes/tok &rarr; <strong><code>4.29 GB</code> KV cache</strong></li>
+      <li>In <code>IQ4_XS</code> (4.30 bpw): <code>17.63 GB</code> weights + <code>4.29 GB</code> KV + <code>1.26 GB</code> overhead &asymp; <strong><code>23.18 GB</code> (Tight Fit, ~40 tok/s)</strong></li>
+      <li>In <code>Q4_K_M</code> (4.85 bpw): <code>19.89 GB</code> weights + <code>4.29 GB</code> KV + <code>1.26 GB</code> overhead &asymp; <strong><code>25.44 GB</code> (spills to CPU offload)</strong></li>
+    </ul>
+    <p>Unless you quantize KV-cache (<code>OLLAMA_KV_CACHE_TYPE=q8_0</code>) or use <code>IQ4_XS</code>, <code>Q4_K_M</code> overflows a 24GB card at 16K context. Full matrix: <a href="https://aipick.tech/vram/qwen3-32b-on-rtx-4090-24gb">Qwen3 32B on RTX 4090 24GB</a> and <a href="https://aipick.tech/pick/best-llm-for-24gb-rtx-4090-3090">Best LLMs for 24GB RTX 4090 / 3090</a>.</p>
+
+    <h3>Case B: DeepSeek-R1 671B (MLA MoE)</h3>
+    <ul>
+      <li><code>paramsB = 671.0</code>, <code>activeParamsB = 37.0</code>, <code>num_hidden_layers = 61</code>, <code>kv_lora_rank = 576</code></li>
+      <li>MLA compressed latent KV at FP16: <code>61 * 576 * 2 = 70,272</code> bytes/tok vs <code>3,997,696</code> bytes/tok uncompressed (&gt;98% reduction). Full specs: <a href="https://aipick.tech/vram/deepseek-r1-671b-on-rtx-4090-24gb">DeepSeek-R1 671B VRAM Matrix</a>.</li>
+    </ul>
+
+    <h2>2. Check Any HuggingFace Repo or GGUF Live in Terminal</h2>
+    <pre><code># Auto-detect your local GPU / Apple Silicon &amp; rank fitting models
+npx can-i-run-llm
+
+# Check Qwen3 32B across IQ4_XS .. BF16
+npx can-i-run-llm qwen3-32b --ctx 16k --kv FP16
+
+# Inspect ANY HuggingFace repo or GGUF live (resolves base config.json)
+npx can-i-run-llm unsloth/Qwen3-14B-GGUF --ctx 32k --kv Q8_0</code></pre>
+
+    <h2>3. Hardware &amp; API Price Telemetry Companion Links</h2>
+    <ul>
+      <li><a href="https://aipick.tech/pick/best-local-coding-llm-16gb-vram">Best Local Coding LLM for 16GB VRAM</a></li>
+      <li><a href="https://aipick.tech/pick/apple-silicon-mac-llm-picker">Apple Silicon Unified Memory LLM Picker (M4 Max / M3 Ultra)</a></li>
+      <li><a href="https://aipick.tech/pick/cheapest-llm-api-with-prompt-caching">Cheapest LLM APIs with Prompt Caching</a></li>
+      <li><a href="https://aipick.tech/pick/ai-voice-automation-stack">AI Voice &amp; Automation Stack Comparison</a></li>
+      <li><a href="https://aipick.tech/cost/gpt-oss-20b-batch-vs-gpt-5-nano">Batch Cost Comparison: GPT-OSS 20B Batch vs GPT-5 Nano</a></li>
+      <li>Companion creator workflow calculators: <a href="https://tools.bla.io.vn/">tools.bla.io.vn</a></li>
+    </ul>
+
+    <footer>
+      Previous benchmark: <a href="../faceless-youtube-ai-cost-benchmarks-2026/">Faceless YouTube &amp; AI SEO Credit-Burn Benchmarks (2026) &rarr;</a>
+    </footer>
+  </article>
+</body>
+</html>
